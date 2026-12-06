@@ -9,13 +9,17 @@ from src.products.router import router as products_router
 from src.product_mutations.router import router as mutations_router
 from src.discounts.router import router as discounts_router
 from src.transactions.router import router as transactions_router
+from src.reports.router import router as reports_router
 from src.config import settings
 
 app = FastAPI(title="Polipop API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # origin frontend, tidak boleh "*"
+    allow_origins=[
+        "http://localhost:5173",
+        "https://commented-princeton-spies-comply.trycloudflare.com",
+    ],  # origin frontend, tidak boleh "*"
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -31,6 +35,7 @@ app.include_router(products_router, prefix="/products", tags=["products"])
 app.include_router(mutations_router, prefix="/mutations", tags=["mutations"])
 app.include_router(discounts_router, prefix="/discounts", tags=["discounts"])
 app.include_router(transactions_router, prefix="/transactions", tags=["transactions"])
+app.include_router(reports_router, prefix="/report", tags=["reports"])
 
 
 @app.get("/health")

@@ -14,7 +14,7 @@ router = APIRouter()
 COOKIE_OPTS = dict(
     httponly=True,
     secure=settings.COOKIE_SECURE,
-    samesite="lax",
+    samesite="none",
     path="/",
 )
 
